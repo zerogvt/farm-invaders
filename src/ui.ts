@@ -112,7 +112,7 @@ export function createUi(root: HTMLElement, allowance: Allowance): Ui {
 
     const logo = document.createElement('img')
     logo.className = 'maker'
-    logo.src = '/ufo_zerogvt.svg'
+    logo.src = './ufo_zerogvt.svg'
     logo.alt = 'zerogvt'
     logo.width = 1600
     logo.height = 1000

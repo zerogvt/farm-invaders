@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 
-// Cloudflare Pages serves the game from the root of farm-invaders.pages.dev,
-// so built asset URLs need no path prefix.
+// GitHub Pages serves the game from /farm-invaders/. Relative asset URLs work
+// there and at any other path.
 export default defineConfig({
-  base: '/',
+  base: './',
   build: { target: 'es2022' },
 })
