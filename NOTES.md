@@ -11,14 +11,13 @@ it*.
   and the two refs are level. The branch was called `ufos-and-chickens` for as
   long as there was no remote to open a pull request against; it was renamed to
   `main` when the repository was created.
-- **A push to `main` is a deploy.** Cloudflare Pages runs `npm test && npm run
-  build` on every push and publishes `dist/` to <https://farm-invaders.pages.dev/>,
-  so a failed build there is a failed deploy. It moved from GitHub Pages on
-  9 October 2026.
+- **A push to `main` is a deploy.** `.github/workflows/deploy.yml` runs the
+  tests and the build on every push and publishes `dist/` to
+  <https://zerogvt.github.io/farm-invaders/>, so a red check is a failed
+  deploy. The game was on Cloudflare Pages from 9 October to 28 December 2026.
 - Renamed on 20 September 2026 from `lolinvaders` / "LOL Invaders". `base` in
-  `vite.config.ts` must match the path the game is served from — if they
-  diverge, `index.html` loads but its asset tags point elsewhere, and the page
-  comes up blank. It is `/`, the root of farm-invaders.pages.dev.
+  `vite.config.ts` is `./`, because the game is served from `/farm-invaders/`.
+  An absolute path in the code works in dev, but breaks on GitHub Pages.
 - The high-score key in `src/config.ts` was renamed with everything else. It
   had never been deployed at that point, so no real score was lost.
 

@@ -26,7 +26,7 @@ export function versionRows(info: Partial<VersionInfo> | null, locale?: string):
 /** Fetches version.json; null when offline or when the build has none. */
 export async function loadVersion(): Promise<Partial<VersionInfo> | null> {
   try {
-    const response = await fetch('/version.json', { cache: 'no-cache' })
+    const response = await fetch('./version.json', { cache: 'no-cache' })
     return response.ok ? ((await response.json()) as Partial<VersionInfo>) : null
   } catch {
     return null
